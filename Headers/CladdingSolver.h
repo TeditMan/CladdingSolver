@@ -3,7 +3,5 @@
 class CladdingSolver
 {
 public:
-    void run();
-private:
-    
+    void run(); 
 };

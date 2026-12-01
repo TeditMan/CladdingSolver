@@ -26,7 +26,7 @@ set(EIGEN_BUILD_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(Eigen)
 
 # Add source to this project's executable.
-add_executable (CladdingSolver "Source/CladdingSolver.cpp"  "Headers/Grid.h" "Source/Grid.cpp" "Headers/InputData.h" "Source/InputData.cpp" "main.cpp" "Headers/CladdingSolver.h" "Headers/FDSystem.h" "Source/FDSystem.cpp" "Headers/Discretization.h" "Source/Discretization.cpp" "Headers/Triplet.h" "Headers/LinearSolver.h" "Source/LinearSolver.cpp")
+add_executable (CladdingSolver "Source/CladdingSolver.cpp"  "Headers/Grid.h" "Source/Grid.cpp" "Headers/InputData.h" "Source/InputData.cpp" "main.cpp" "Headers/CladdingSolver.h" "Headers/FDSystem.h" "Source/FDSystem.cpp" "Headers/Discretization.h" "Source/Discretization.cpp" "Headers/Triplet.h" "Headers/LinearSolver.h" "Source/LinearSolver.cpp" "Source/PostProcessor.cpp")
 
 target_include_directories(CladdingSolver PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Headers

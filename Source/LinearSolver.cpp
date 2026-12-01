@@ -45,6 +45,9 @@ void LinearSolver::check()
 {
     Eigen::VectorXd residual{ A_ * x_ - b_ };
 
-    std::cout << "Residual norm: "
-        << residual.norm() << '\n';
+    std::cout << "Residual norm: " << residual.norm() << '\n';
+
+    const double relativeResidual{ (A_ * x_ - b_).norm() / b_.norm() };
+
+    std::cout << "Relative residual: " << relativeResidual << '\n';
 }

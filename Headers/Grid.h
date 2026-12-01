@@ -4,12 +4,6 @@
 
 #include "InputData.h"
 
-struct NodesData
-{
-    std::size_t Nodes_r_{};
-    std::size_t Nodes_z_{};
-};
-
 class Grid
 {
 public:
