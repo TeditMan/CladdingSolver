@@ -3,10 +3,11 @@
 
 #include "InputData.h"
 
-InputData::InputData(Pressure pressure, Geometry geometry, MaterialProperties properties)
+InputData::InputData(Pressure pressure, Geometry geometry, MaterialProperties properties, NodesData nodes)
     : pressure_(pressure)
     , geometry_(geometry)
     , properties_(properties)
+    , nodes_(nodes)
 {
     if (!std::isfinite(pressure.Pgap) ||
         !std::isfinite(pressure.Pcool) ||
@@ -32,6 +33,13 @@ InputData::InputData(Pressure pressure, Geometry geometry, MaterialProperties pr
         !(properties.poissonRatio > -1.0 && properties.poissonRatio < 0.5))
     {
         throw std::invalid_argument{"Invalid material properties"};
+    }
+
+    if (nodes_.Nodes_r_ < 3 || nodes_.Nodes_z_ < 3)
+    {
+        throw std::invalid_argument{
+            "Grid must have at least 3 nodes in each direction"
+        };
     }
 
     conditions_.sigma_rr_Ri = -pressure_.Pgap;

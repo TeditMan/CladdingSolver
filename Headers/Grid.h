@@ -13,7 +13,7 @@ struct NodesData
 class Grid
 {
 public:
-    Grid(const InputData&, const NodesData&);
+    explicit Grid(const InputData&);
 
     std::size_t convertIndices(std::size_t, std::size_t) const;
 

@@ -1,5 +1,13 @@
 #pragma once
 
+#include <cstddef>
+
+struct NodesData
+{
+    std::size_t Nodes_r_{};
+    std::size_t Nodes_z_{};
+};
+
 struct Pressure
 {
     double Pgap{};
@@ -36,15 +44,17 @@ struct BoundaryConditions
 class InputData
 {
 public:
-    InputData(Pressure, Geometry, MaterialProperties);
+    InputData(Pressure, Geometry, MaterialProperties, NodesData);
 
     Geometry           geometry()   const { return geometry_; }
     MaterialProperties properties() const { return properties_; }
     BoundaryConditions conditions() const { return conditions_; }
+    NodesData          nodes()      const { return nodes_; }
 
 private:
     Pressure pressure_{};
     Geometry geometry_{};
     MaterialProperties properties_{};
     BoundaryConditions conditions_{};
+    NodesData nodes_{};
 };

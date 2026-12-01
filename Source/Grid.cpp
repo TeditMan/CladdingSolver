@@ -3,18 +3,13 @@
 #include "Grid.h"
 #include "InputData.h"
 
-Grid::Grid(const InputData& inpD, const NodesData& nD)
-    : Nr_(nD.Nodes_r_)
-    , Nz_(nD.Nodes_z_)
-    , Ri_(inpD.geometry().innerRadius)
-    , Ro_(inpD.geometry().outerRadius)
-    , H_(inpD.geometry().height)
-{
-    if (Nr_ < 3 || Nz_ < 3)
-    {
-        throw std::invalid_argument{ "Grid must have at least 3 nodes in each direction" };
-    }
-    
+Grid::Grid(const InputData& inputData)
+    : Nr_(inputData.nodes().Nodes_r_)
+    , Nz_(inputData.nodes().Nodes_z_)
+    , Ri_(inputData.geometry().innerRadius)
+    , Ro_(inputData.geometry().outerRadius)
+    , H_(inputData.geometry().height)
+{ 
     dr_ = (Ro_ - Ri_) / (Nr_ - 1);
     dz_ = H_ / (Nz_ - 1);
 }

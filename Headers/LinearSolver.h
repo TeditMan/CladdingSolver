@@ -15,7 +15,7 @@ public:
 
 	void check();
 
-	const Eigen::VectorXd getResult() { return x_; }
+	const Eigen::VectorXd& getResult() const { return x_; }
 
 private:
 	Eigen::SparseMatrix<double> A_{};
