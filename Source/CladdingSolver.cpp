@@ -14,16 +14,16 @@ void CladdingSolver::run()
 {
 
     // Pressure: { Pgap [Pa], Pcool [Pa] }
-    const Pressure pressure{ 20.0e6, 1.0e5 };
+    const Pressure pressure{ 200.0e6, 1.0e5 };
 
     // Geometry: { innerRadius [m], outerRadius [m], height [m] }
-    const Geometry geometry{ 0.0035, 0.0045, 0.0300 };
+    const Geometry geometry{ 0.0035, 0.0045, 0.0200 };
 
     // MaterialProperties: { youngModulus [Pa], poissonRatio [-] }
     const MaterialProperties material{ 80.0e9, 0.33 };
 
     // NodesData: { Nodes_r, Nodes_z }
-    const NodesData nodes{ 100, 3000 };
+    const NodesData nodes{ 40, 200 };
 
 
 

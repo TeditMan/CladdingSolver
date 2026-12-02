@@ -48,7 +48,7 @@ for i in range(nr):
 
 # Legend
 ax.plot([], [], color="gray", alpha=0.4, label="Initial mesh")
-ax.plot([], [], color="blue", label=f"Deformed mesh (x{scale:g})")
+ax.plot([], [], color="blue", label=f"Deformed mesh")
 
 ax.set_xlabel("r (mm)")
 ax.set_ylabel("z (mm)")
