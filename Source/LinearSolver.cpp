@@ -47,7 +47,9 @@ void LinearSolver::check()
 
     std::cout << "Residual norm: " << residual.norm() << '\n';
 
-    const double relativeResidual{ (A_ * x_ - b_).norm() / b_.norm() };
+    const double residualNorm{ residual.norm() };
+    const double rhsNorm{ b_.norm() };
+    const double relativeResidual{ rhsNorm > 0.0 ? residualNorm / rhsNorm : residualNorm };
 
     std::cout << "Relative residual: " << relativeResidual << '\n';
 }

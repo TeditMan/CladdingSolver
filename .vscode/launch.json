@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Plot displacement mesh",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/plot_results.py",
+            "console": "integratedTerminal"
+        }
+    ]
+}
