@@ -1,8 +1,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 # Path to CSV from C++ solver
-csv_path = "out/build/x64-debug/results.csv"
+csv_path = Path(__file__).resolve().parent / "results.csv"
 
 # Visual amplification of displacements
 scale = 1.0
@@ -53,7 +54,7 @@ ax.set_xlabel("r (mm)")
 ax.set_ylabel("z (mm)")
 ax.set_title("Initial and deformed mesh")
 ax.legend()
-ax.grid(True, alpha=0.2)
+ax.grid(False)
 
 plt.tight_layout()
 plt.savefig("mesh.png", dpi=200)
